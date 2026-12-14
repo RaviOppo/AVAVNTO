@@ -48,21 +48,25 @@ function LoginForm() {
   ]);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 500));
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
 
-    if (validUsernames.has(username) && password === "123456") {
-      document.cookie = `auth-token=logged-in; path=/; max-age=${60 * 60 * 24 * 7}`;
-      router.push(redirect);
-      router.refresh();
-    } else {
-      setError("Username atau password salah");
-    }
-    setLoading(false);
-  };
+  const data = await res.json();
+  if (res.ok) {
+    router.push(redirect);
+    router.refresh();
+  } else {
+    setError(data.error || "Login gagal");
+  }
+  setLoading(false);
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
