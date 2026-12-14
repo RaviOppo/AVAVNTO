@@ -1,0 +1,21 @@
+{
+  "sessionId": "973d5f89-cac3-437f-9dba-9c40a1e96f9f",
+  "mode": "team",
+  "stage": "team-plan",
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "projectRoot": "/c/Users/Pongo/projects/ui-project",
+  "task": "Build mobile-first homepage with 3 navigation cards: Avanto, Eswop, IOT PAD ACC using ui-ux-pro-max + shadcn/ui",
+  "agents": {
+    "worker-1": { "role": "designer", "subagent_type": "oh-my-claudecode:designer", "status": "idle", "assignedTask": null },
+    "worker-2": { "role": "designer", "subagent_type": "oh-my-claudecode:designer", "status": "idle", "assignedTask": null },
+    "worker-3": { "role": "executor", "subagent_type": "oh-my-claudecode:executor", "status": "idle", "assignedTask": null },
+    "worker-4": { "role": "executor", "subagent_type": "oh-my-claudecode:executor", "status": "idle", "assignedTask": null },
+    "worker-5": { "role": "test-engineer", "subagent_type": "oh-my-claudecode:test-engineer", "status": "idle", "assignedTask": null },
+    "worker-6": { "role": "test-engineer", "subagent_type": "oh-my-claudecode:test-engineer", "status": "idle", "assignedTask": null },
+    "worker-7": { "role": "debugger", "subagent_type": "oh-my-claudecode:debugger", "status": "idle", "assignedTask": null },
+    "worker-8": { "role": "debugger", "subagent_type": "oh-my-claudecode:debugger", "status": "idle", "assignedTask": null }
+  },
+  "tasks": [],
+  "handoffs": {}
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +24,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TooltipProvider>
+          <div className="flex flex-col min-h-screen">
+            <main className="flex-1">{children}</main>
+            <footer className="border-t py-4 px-4 sm:px-6 lg:px-8">
+              <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+                Create By Muhammad Ravi Maulana
+              </p>
+            </footer>
+          </div>
+        </TooltipProvider>
+      </body>
     </html>
   );
 }
