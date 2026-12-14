@@ -1,17 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 export async function POST(request: NextRequest) {
   const { username, password } = await request.json();
 
-  const { data: user, error } = await supabase
-    .from("wit_users")
-    .select("*")
-    .eq("username", username)
-    .eq("password", password)
-    .single();
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/wit_users?username=eq.${username}&password=eq.${password}&select=*`,
+    {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+      },
+    }
+  );
 
-  if (error || !user) {
+  const users = await res.json();
+
+  if (!res.ok || !users.length) {
     return NextResponse.json({ error: "Username atau password salah" }, { status: 401 });
   }
 
